@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cipher Tool</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>Cipher Tool</h1>
+
+    <label for="cipher">Cipher Type</label>
+    <select id="cipher"></select>
+
+    <label for="key">Key</label>
+    <input id="key" type="text">
+    <p id="hint" class="info"></p>
+
+    <label for="input">Input Text</label>
+    <textarea id="input" rows="4" placeholder="Enter plain text or cipher text"></textarea>
+
+    <div class="buttons">
+      <button id="encryptBtn">Encrypt</button>
+      <button id="decryptBtn" class="secondary">Decrypt</button>
+    </div>
+
+    <label for="output">Result</label>
+    <textarea id="output" rows="4" readonly></textarea>
+
+    <p id="error" class="error"></p>
+  </main>
+
+  <script src="core.js"></script>
+  <script src="substitution.js"></script>
+  <script src="substitution2.js"></script>
+  <script src="transposition.js"></script>
+  <script src="modern.js"></script>
+  <script src="boxes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
