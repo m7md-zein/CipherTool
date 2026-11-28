@@ -24,6 +24,4 @@ function mapLetters(text, fn) {
 
 // every cipher registers itself here
 const CIPHERS = {};
-function register({ group, id, label, hint, needsKey = true, run }) {
-  CIPHERS[id] = { group, label, hint, needsKey, run };
-}
+function register(def) { CIPHERS[def.id] = { needsKey: true, ...def }; }
