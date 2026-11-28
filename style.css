@@ -52,3 +52,25 @@ button:hover { opacity: 0.9; }
 .info { font-size: 13px; color: #94a3b8; word-break: break-all; margin: 6px 0 0; }
 .tool { display: none; width: 100%; margin-top: 10px; padding: 8px; font-size: 14px; background: #475569; }
 #keysOut { display: none; margin-top: 10px; font-size: 12px; }
+.ai { margin-top: 28px; padding-top: 18px; border-top: 1px solid #334155; }
+.ai h2 { margin: 0 0 12px; font-size: 18px; }
+.ai h3 { margin: 16px 0 6px; font-size: 14px; color: #cbd5e1; }
+.ai-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.badge { padding: 4px 12px; border-radius: 999px; font-weight: bold; font-size: 14px; color: #0f172a; }
+.badge.l0 { background: #4ade80; }
+.badge.l1 { background: #60a5fa; }
+.badge.l2 { background: #fb923c; }
+.badge.l3 { background: #f87171; }
+.bars { margin-top: 12px; }
+.bar-row { display: flex; align-items: center; gap: 8px; margin: 4px 0; font-size: 13px; }
+.bar-label { width: 90px; }
+.bar-pct { width: 40px; text-align: right; }
+.bar-track { flex: 1; height: 10px; background: #0f172a; border-radius: 6px; overflow: hidden; }
+.bar-fill { height: 100%; }
+.bar-fill.l0, .bar-fill.s4 { background: #4ade80; }
+.bar-fill.l1, .bar-fill.s3 { background: #60a5fa; }
+.bar-fill.l2, .bar-fill.s2 { background: #fb923c; }
+.bar-fill.l3, .bar-fill.s0, .bar-fill.s1 { background: #f87171; }
+.ai-list { margin: 0; padding-left: 20px; font-size: 14px; line-height: 1.7; }
+.msg-warn { color: #fbbf24; }
+.msg-ok { color: #4ade80; }

@@ -37,7 +37,7 @@ async function run(decrypt) {
 
   if (!text) { $("error").textContent = "Please enter some text."; return; }
   if (c.needsKey && !key) { $("error").textContent = "Please enter a key."; return; }
-
+  if (!decrypt && window.aiGuard && !window.aiGuard($("cipher").value, text, key)) return;
   try {
     $("output").value = await c.run(text, key, decrypt);
   } catch (e) {

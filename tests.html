@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cipher Tool - Test Plan</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; padding: 24px; }
+    main { max-width: 1100px; margin: 0 auto; }
+    h1 { text-align: center; }
+    h2 { margin-top: 32px; }
+    #summary { background: #1e293b; padding: 14px 18px; border-radius: 10px; font-size: 16px; }
+    .wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; background: #1e293b; }
+    th, td { padding: 8px 10px; border-bottom: 1px solid #334155; text-align: left; vertical-align: top; word-break: break-all; }
+    th { background: #0b1220; position: sticky; top: 0; }
+    tr.fail td { background: #450a0a; }
+    td.ok { color: #4ade80; font-weight: bold; white-space: nowrap; }
+    td.bad { color: #f87171; font-weight: bold; white-space: nowrap; }
+    .note { color: #94a3b8; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Cipher Tool: Automated Test Plan</h1>
+    <p id="summary">Running tests...</p>
+
+    <h2>1. Functional tests</h2>
+    <p class="note">Successful operations, invalid keys, incorrect inputs, wrong keys and modified messages.</p>
+    <div class="wrap">
+      <table id="results">
+        <thead><tr><th>#</th><th>Category</th><th>Test</th><th>Expected</th><th>Actual</th><th>Time (ms)</th><th>Status</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <h2>2. Performance (encryption / decryption time in ms)</h2>
+    <p class="note">Input is a repeated "Hello World" text. AES includes key derivation (PBKDF2, 100,000 iterations). SHA-256 has no decryption.</p>
+    <div class="wrap">
+      <table id="bench">
+        <thead><tr><th>Cipher</th><th>1,000 chars</th><th>10,000 chars</th><th>100,000 chars</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p id="env" class="note"></p>
+  </main>
+
+  <script src="core.js"></script>
+  <script src="substitution.js"></script>
+  <script src="substitution2.js"></script>
+  <script src="transposition.js"></script>
+  <script src="modern.js"></script>
+  <script src="boxes.js"></script>
+  <script src="standard.js"></script>
+  <script src="ai-data.js"></script>
+  <script src="ai-model.js"></script>
+  <script src="ai-assistant.js"></script>
+  <script src="tests.js"></script>
+  <script>
+    function cell(tr, text, cls) {
+      const td = document.createElement("td");
+      td.textContent = text;
+      if (cls) td.className = cls;
+      tr.appendChild(td);
+    }
+
+    (async () => {
+      const t0 = performance.now();
+      const results = await runAllTests();
+      const body = document.querySelector("#results tbody");
+
+      results.forEach((r, i) => {
+        const tr = document.createElement("tr");
+        if (!r.pass) tr.className = "fail";
+        cell(tr, i + 1);
+        cell(tr, r.category);
+        cell(tr, r.name);
+        cell(tr, r.expected);
+        cell(tr, r.actual);
+        cell(tr, r.ms.toFixed(1));
+        cell(tr, r.pass ? "✅ Pass" : "❌ Fail", r.pass ? "ok" : "bad");
+        body.appendChild(tr);
+      });
+
+      const passed = results.filter((r) => r.pass).length;
+      $("summary").textContent =
+        `${results.length} tests  |  ${passed} passed  |  ${results.length - passed} failed  |  ` +
+        `total time ${(performance.now() - t0).toFixed(0)} ms`;
+
+      const bench = await runBenchmark();
+      const bb = document.querySelector("#bench tbody");
+      bench.forEach((row) => {
+        const tr = document.createElement("tr");
+        cell(tr, row.label);
+        row.times.forEach((t) => cell(tr, `${t.encMs.toFixed(1)} / ${t.decMs === null ? "-" : t.decMs.toFixed(1)}`));
+        bb.appendChild(tr);
+      });
+      $("env").textContent = `Browser: ${navigator.userAgent}`;
+    })();
+  </script>
+</body>
+</html>
