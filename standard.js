@@ -102,7 +102,7 @@ register({
     const expected = key.trim().toLowerCase();
     if (!/^[0-9a-f]{64}$/.test(expected)) throw new Error("Put the expected SHA-256 hash (64 hex characters) in the Key field.");
     return digest === expected
-      ? "✅ Match: the message is unchanged."
-      : "❌ Mismatch: the message was modified or the hash is wrong.";
+      ? "Match: the message is unchanged."
+      : "Mismatch: the message was modified or the hash is wrong.";
   },
 });

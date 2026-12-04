@@ -7,37 +7,65 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="card">
-    <h1>Cipher Tool</h1>
+  <div class="shell">
+    <aside class="index">
+      <div class="brand">
+        <strong>Cipher Tool</strong>
+        <span>Computer Security and Cryptography</span>
+      </div>
+      <input id="search" class="search" type="search" placeholder="Find a cipher" aria-label="Find a cipher">
+      <nav id="sideNav" aria-label="Ciphers"></nav>
+    </aside>
 
-    <label for="cipher">Cipher Type</label>
-    <select id="cipher"></select>
+    <main class="work">
+      <header>
+        <h1 id="cipherTitle">Cipher</h1>
+        <p id="hint" class="hint"></p>
+        <select id="cipher" class="mobile-select" aria-label="Cipher type"></select>
+      </header>
 
-    <label for="key">Key</label>
-    <input id="key" type="text">
-    <p id="hint" class="info"></p>
-    <button id="toolBtn" class="tool">Tool</button>
-    <textarea id="keysOut" rows="6" readonly></textarea>
+      <div class="field">
+        <label for="key">Key</label>
+        <div class="key-row">
+          <input id="key" type="text" autocomplete="off" spellcheck="false">
+          <button id="toolBtn" class="btn" type="button">Tool</button>
+        </div>
+        <textarea id="keysOut" rows="6" readonly aria-label="Generated keys"></textarea>
+      </div>
 
-    <label for="input">Input Text</label>
-    <textarea id="input" rows="4" placeholder="Enter plain text or cipher text"></textarea>
+      <div class="panes">
+        <div class="pane">
+          <label for="input" id="classBand" class="strip">
+            <span>Input text</span>
+            <span id="classLevel">Not checked yet</span>
+          </label>
+          <textarea id="input" rows="10" spellcheck="false" placeholder="Type or paste text here"></textarea>
+        </div>
+        <div class="pane">
+          <div class="strip">
+            <label for="output">Result</label>
+            <span class="strip-actions">
+              <button id="copyBtn" class="link" type="button">Copy</button>
+              <button id="moveBtn" class="link" type="button">Use as input</button>
+            </span>
+          </div>
+          <textarea id="output" rows="10" readonly spellcheck="false"></textarea>
+        </div>
+      </div>
 
-    <div class="buttons">
-      <button id="encryptBtn">Encrypt</button>
-      <button id="decryptBtn" class="secondary">Decrypt</button>
-    </div>
+      <div class="actions">
+        <button id="encryptBtn" class="btn primary" type="button">Encrypt</button>
+        <button id="decryptBtn" class="btn" type="button">Decrypt</button>
+        <p id="error" class="error" role="alert"></p>
+      </div>
+    </main>
 
-    <label for="output">Result</label>
-    <textarea id="output" rows="4" readonly></textarea>
-
-    <p id="error" class="error"></p>
-
-    <section class="ai">
-      <h2>🤖 AI Encryption Assistant</h2>
+    <aside class="assist">
+      <h2>Assistant</h2>
       <div id="aiBody"></div>
-      <p id="aiFooter" class="info"></p>
-    </section>
-  </main>
+      <p id="aiFooter" class="foot"></p>
+    </aside>
+  </div>
 
   <script src="core.js"></script>
   <script src="substitution.js"></script>
@@ -47,6 +75,7 @@
   <script src="boxes.js"></script>
   <script src="standard.js"></script>
   <script src="app.js"></script>
+  <script src="sidebar.js"></script>
   <script src="ai-data.js"></script>
   <script src="ai-model.js"></script>
   <script src="ai-assistant.js"></script>
